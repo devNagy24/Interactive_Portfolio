@@ -86,6 +86,19 @@ export const experience = [
 
 export const projects = [
   {
+    title: "Centralized Device Inventory & Reporting",
+    images: [
+      { src: "./assets/it-dashboard-overview.png", caption: "Device coverage overview" },
+      { src: "./assets/it-dashboard-inventory.png", caption: "Searchable device inventory" },
+      { src: "./assets/it-dashboard-drilldown.png", caption: "Compliance drilldown" },
+    ],
+    type: "Endpoint reporting",
+    description:
+      "Built a centralized inventory that reconciles Microsoft Intune, Automox, and Microsoft Defender exports using normalized device identifiers and duplicate handling. Combined Python data processing and SQL Server reporting with a dashboard for reviewing platform coverage, compliance, encryption, and device health across saved snapshots. Platform matches indicate inventory presence, not agent health.",
+    stack: ["Python", "SQL Server", "Microsoft Intune", "Automox", "Microsoft Defender", "Data reconciliation"],
+    status: "Internal tooling",
+  },
+  {
     title: "Hot Seat Drawing Application",
     type: "Professional case study",
     description:

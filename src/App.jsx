@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   BriefcaseBusiness,
   Code2,
   Database,
@@ -29,6 +31,32 @@ import {
   signals,
   skillGroups,
 } from "./content.js";
+
+function ProjectGallery({ title, images }) {
+  const [active, setActive] = useState(0);
+  const dialog = useRef(null);
+  const move = (step) => setActive((index) => (index + step + images.length) % images.length);
+  const controls = (
+    <div className="gallery-controls">
+      <button type="button" aria-label="Previous screenshot" title="Previous screenshot" onClick={() => move(-1)}><ChevronLeft size={18} /></button>
+      <span aria-live="polite">{images[active].caption} ({active + 1}/{images.length})</span>
+      <button type="button" aria-label="Next screenshot" title="Next screenshot" onClick={() => move(1)}><ChevronRight size={18} /></button>
+    </div>
+  );
+  return (
+    <div className="project-gallery" role="group" aria-label={`${title} screenshots`}>
+      <button type="button" className="gallery-preview" aria-label={`Enlarge ${images[active].caption}`} title="Enlarge screenshot" onClick={() => dialog.current.showModal()}>
+        <img src={images[active].src} alt={`${title}: ${images[active].caption}`} loading="lazy" />
+      </button>
+      {controls}
+      <dialog ref={dialog} className="gallery-dialog" onClick={(event) => { if (event.target === event.currentTarget) dialog.current.close(); }} onKeyDown={(event) => { if (event.key === "ArrowLeft") move(-1); if (event.key === "ArrowRight") move(1); }}>
+        <button type="button" className="gallery-close" aria-label="Close screenshot" title="Close screenshot" onClick={() => dialog.current.close()}><X size={22} /></button>
+        <img src={images[active].src} alt={`${title}: ${images[active].caption}`} />
+        {controls}
+      </dialog>
+    </div>
+  );
+}
 
 function useScrollProgress() {
   const [progress, setProgress] = useState(0);
@@ -399,7 +427,7 @@ function App() {
                   <span>{project.type}</span>
                   <span>{project.status}</span>
                 </div>
-                {project.image && (
+                {project.images ? <ProjectGallery title={project.title} images={project.images} /> : project.image && (
                   <div className="project-image">
                     <img src={project.image} alt={`${project.title} screenshot`} />
                   </div>
